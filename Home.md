@@ -17,7 +17,7 @@ The *Cheló̱na* `main` routine contains the following output definition:
       triple.asInstanceOf[List[SPOTriple]].map(t ⇒ bo.write(t.s + " " + t.p + " " + t.o + " .\n")).length
     }
 
-With a `writer` stream passed to `tripleWriter` the required signature for the output function is reached
+With a `writer` stream passed to `tripleWriter` the required signature for the output function is achieved
 
     val output = new BufferedWriter(new OutputStreamWriter(System.out, StandardCharsets.UTF_8))
     val tw =  tripleWriter(output)_
@@ -27,7 +27,6 @@ With a `writer` stream passed to `tripleWriter` the required signature for the o
 
 There are a few things to consider when defining a simple HTML-table output format.
 Angle brackets '<', '>' have to be substituted by "&lt;" and "&gt;" and string literals can be followed by an iri (URI).
-
 
     def tripleHTMLWriter(bo: Writer)(triple: List[SPOReturnValue]): Int = {
       triple.asInstanceOf[List[SPOTriple]].map(
@@ -40,3 +39,6 @@ Angle brackets '<', '>' have to be substituted by "&lt;" and "&gt;" and string l
           bo.write("<tr><td><code>" + s + "</code></td><td><code>" + p + "</code></td><td><code>" + o + "</code></td></tr>\n")
         }).length
     }
+
+## Adding State to Simple HTML-Output for Cheló̱na ##
+
