@@ -11,10 +11,23 @@ A few examples will show how to proceed.
 
 ## Standard NTriple Format ##
 
+The *Cheló̱na* `main` routine contains the following output definition:
+
+    def tripleWriter(bo: Writer)(triple: List[SPOReturnValue]): Int = {
+      triple.asInstanceOf[List[SPOTriple]].map(t ⇒ bo.write(t.s + " " + t.p + " " + t.o + " .\n")).length
+    }
+
+With a `writer` stream passed to `tripleWriter` the required signature for the output function is reached
+
+    val output = new BufferedWriter(new OutputStreamWriter(System.out, StandardCharsets.UTF_8))
+    val tw =  tripleWriter(output)_
+    val parser = ChelonaParser(input, tw, validate, base, label)
 
 ## Simple HTML-Output for Cheló̱na##
 
-Starting with a simple HTML-table output format.
+There are a few things to consider when defining a simple HTML-table output format.
+* the angle brackets '<', '>' have to be substituted by "&lt;" and "&gt;"
+* string literals can be followed by an iri (URI)
 
     def tripleHTMLWriter(bo: Writer)(triple: List[SPOReturnValue]): Int = {
       triple.asInstanceOf[List[SPOTriple]].map(
