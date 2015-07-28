@@ -1,3 +1,29 @@
 ![RDF Resource Description Framework Icon](http://www.w3.org/RDF/icons/rdf_w3c_icon.96.gif)
 
-Welcome to the chelona wiki!
+Welcome to the *Cheló̱na* wiki!
+
+## Do It Yourself Output Format ##
+*Cheló̱na* supports the building of your own output format. This can be writing to a file in a special format, it can be writing data into a database or setting up communication via actors.
+The Turtle and TriG format expect a function of type `List[SPOReturnValue] ⇒ Int`. 
+One Turtle or TriG input statements can result in one to n subject, predicate, object triples being generated. The generated SPO-triples for a Turtle or TriG statement is available as a list of SPOReturnValues.  
+The Int return value of the output function should give the number of output statements generated.
+A few examples will show how to proceed.  
+
+## Standard NTriple Format ##
+
+
+## Simple HTML-Output for Cheló̱na##
+
+Starting with a simple HTML-table output format.
+
+    def tripleHTMLWriter(bo: Writer)(triple: List[SPOReturnValue]): Int = {
+      triple.asInstanceOf[List[SPOTriple]].map(
+      t ⇒ {
+        val s = if (t.s.startsWith("<") && t.s.endsWith(">")) "&lt;" + t.s.substring(1, t.s.length - 1) + "&gt;" else t.s
+        val p = if (t.p.startsWith("<") && t.p.endsWith(">")) "&lt;" + t.p.substring(1, t.p.length - 1) + "&gt;" else t.p
+        val o = if (t.o.startsWith("<") && t.o.endsWith(">")) "&lt;" + t.o.substring(1, t.o.length - 1) + "&gt;"
+        else if (t.o.endsWith(">")) { val i = t.o.lastIndexOf('<'); t.o.substring(0, i) + "&lt;" + t.o.substring(i + 1, t.o.length - 1) + "&gt;" }
+        else t.o
+        bo.write("<tr><td><code>" + s + "</code></td><td><code>" + p + "</code></td><td><code>" + o + "</code></td></tr>\n")
+      }).length
+    }
