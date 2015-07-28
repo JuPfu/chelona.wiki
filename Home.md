@@ -26,8 +26,8 @@ With a `writer` stream passed to `tripleWriter` the required signature for the o
 ## Simple HTML-Output for Cheló̱na##
 
 There are a few things to consider when defining a simple HTML-table output format.
-- the angle brackets '<', '>' have to be substituted by "&lt;" and "&gt;"
-- string literals can be followed by an iri (URI)
+Angle brackets '<', '>' have to be substituted by "&lt;" and "&gt;" and string literals can be followed by an iri (URI).
+
 
     def tripleHTMLWriter(bo: Writer)(triple: List[SPOReturnValue]): Int = {
       triple.asInstanceOf[List[SPOTriple]].map(
