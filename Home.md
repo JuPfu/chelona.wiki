@@ -20,8 +20,7 @@ The *Cheló̱na* `main` routine contains the following output definition:
 With a `writer` stream passed to `tripleWriter` the required signature for the output function is achieved
 
     val output = new BufferedWriter(new OutputStreamWriter(System.out, StandardCharsets.UTF_8))
-    val tw =  tripleWriter(output)_
-    val parser = ChelonaParser(input, tw, validate, base, label)
+    val parser = ChelonaParser(input, tripleWriter(output)_, validate, base, label)
 
 ## Simple HTML-Output for Cheló̱na##
 
@@ -34,8 +33,8 @@ Angle brackets '<', '>' have to be substituted by "&lt;" and "&gt;" and string l
           val s = if (t.s.startsWith("<") && t.s.endsWith(">")) "&lt;" + t.s.substring(1, t.s.length - 1) + "&gt;" else t.s
           val p = if (t.p.startsWith("<") && t.p.endsWith(">")) "&lt;" + t.p.substring(1, t.p.length - 1) + "&gt;" else t.p
           val o = if (t.o.startsWith("<") && t.o.endsWith(">")) "&lt;" + t.o.substring(1, t.o.length - 1) + "&gt;"
-          else if (t.o.endsWith(">")) { val i = t.o.lastIndexOf('<'); t.o.substring(0, i) + "&lt;" + t.o.substring(i + 1, t.o.length - 1) + "&gt;" }
-          else t.o
+                  else if (t.o.endsWith(">")) { val i = t.o.lastIndexOf('<'); t.o.substring(0, i) + "&lt;" + t.o.substring(i + 1, t.o.length - 1) + "&gt;" }
+                  else t.o
           bo.write("<tr><td><code>" + s + "</code></td><td><code>" + p + "</code></td><td><code>" + o + "</code></td></tr>\n")
         }).length
     }
