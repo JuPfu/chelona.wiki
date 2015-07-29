@@ -61,3 +61,5 @@ A counter is induced into the output function.
         }
       ).length
     }
+
+    val parser = ChelonaParser(input, tripleHTMLWriter(myCount)(output)_, validate, base, label)
