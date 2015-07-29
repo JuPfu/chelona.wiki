@@ -3,10 +3,10 @@
 Welcome to the *Cheló̱na* wiki!
 
 ## Do It Yourself Output Format ##
-*Cheló̱na* supports the building of your own output format. This special format can be written to a file, it can be written data into a database or setting up communication via actors.
-The Turtle and TriG format expects a function of type `List[SPOReturnValue] ⇒ Int`. 
+*Cheló̱na* supports the building of your own output format. This self created format can be written to a file, it can be stored in a database or transferred via actors.
+The Turtle and TriG format expect a function of type `List[SPOReturnValue] ⇒ Int`. 
 One Turtle or TriG input statement can result in one to n triples respectively quadruples being generated. The generated triples respectively quadruples for a single Turtle or TriG statement are assembled in the list of SPOReturnValues. Each Turtle or TriG statement fills the list anew.
-The Int return value of the output function should return the number of output statements generated.
+The Int return value of the output function should return the number of output statements generated for each Turtle or TriG statement.
 A few examples will show how to proceed.  
 
 ## Standard NTriple Format ##
