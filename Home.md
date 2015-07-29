@@ -51,8 +51,9 @@ A counter is induced into the output function.
           myCount.counter = myCount.counter + 1
           val s = if (t.s.startsWith("<") && t.s.endsWith(">")) "&lt;" + t.s.substring(1, t.s.length - 1) + "&gt;" else t.s
           val p = if (t.p.startsWith("<") && t.p.endsWith(">")) "&lt;" + t.p.substring(1, t.p.length - 1) + "&gt;" else t.p
-          val o = if (t.o.startsWith("<") && t.o.endsWith(">")) "&lt;" + t.o.substring(1, t.o.length - 1) + "&gt;" else if (t.o.endsWith(">")) { val i = t.o.lastIndexOf('<'); t.o.substring(0, i) + "&lt;" + t.o.substring(i + 1, t.o.length - 1) + "&gt;" }
-         else t.o
+          val o = if (t.o.startsWith("<") && t.o.endsWith(">")) "&lt;" + t.o.substring(1, t.o.length - 1) + "&gt;" 
+                  else if (t.o.endsWith(">")) { val i = t.o.lastIndexOf('<'); t.o.substring(0, i) + "&lt;" + t.o.substring(i + 1, t.o.length - 1) + "&gt;" }
+                  else t.o
          bo.write("<tr><td><code>" + myCount.counter + "</code></td><td><code>" +
                     s + "</code></td><td><code>" +
                     p + "</code></td><td><code>" +
