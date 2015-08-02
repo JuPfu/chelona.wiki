@@ -63,3 +63,5 @@ A counter is induced into the output function.
     }
 
     val parser = ChelonaParser(input, tripleHTMLWriter(myCount)(output)_, validate, base, label)
+
+## Generate CSV format ##
