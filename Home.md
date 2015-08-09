@@ -27,18 +27,6 @@ With a `writer` stream passed to `tripleWriter` the required signature for the o
 There are a few things to consider when defining a simple HTML-table output format.
 Angle brackets '<', '>' have to be substituted by `&lt;` and `&gt;` and string literals can be followed by an iri (URI).
 
-    def tripleHTMLWriter(bo: Writer)(triple: List[SPOReturnValue]): Int = {
-      triple.asInstanceOf[List[SPOTriple]].map(
-        t ⇒ {
-          val s = if (t.s.startsWith("<") && t.s.endsWith(">")) "&lt;" + t.s.substring(1, t.s.length - 1) + "&gt;" else t.s
-          val p = if (t.p.startsWith("<") && t.p.endsWith(">")) "&lt;" + t.p.substring(1, t.p.length - 1) + "&gt;" else t.p
-          val o = if (t.o.startsWith("<") && t.o.endsWith(">")) "&lt;" + t.o.substring(1, t.o.length - 1) + "&gt;"
-                  else if (t.o.endsWith(">")) { val i = t.o.lastIndexOf('<'); t.o.substring(0, i) + "&lt;" + t.o.substring(i + 1, t.o.length - 1) + "&gt;" }
-                  else t.o
-          bo.write("<tr><td><code>" + s + "</code></td><td><code>" + p + "</code></td><td><code>" + o + "</code></td></tr>\n")
-        }).length
-    }
-
 A complete example shows the usage of the HTML output definition:
 
      import java.io.{StringWriter, Writer}
@@ -95,7 +83,7 @@ A complete example shows the usage of the HTML output definition:
        ).length
      }
     
-     val parser = ChelonaParser(input, tripleHTMLWriter(output) _)
+     val parser = ChelonaParser(input, tripleHTMLWriter(output)_)
 
      parser.turtleDoc.run() match {
        case Success(tripleCount) ⇒
